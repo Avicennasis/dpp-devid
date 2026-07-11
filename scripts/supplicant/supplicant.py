@@ -29,7 +29,7 @@ if __name__ == "__main__":
 
     priv_key = args.pkey
     if priv_key is None:
-	print("Please provide private key file in DER format with --pk flag")
+	print("Please provide private key file in DER format with --pkey flag")
         sys.exit()
         os.exit()
     dpp_configurator_key = convert_to_hex(priv_key)
@@ -37,7 +37,7 @@ if __name__ == "__main__":
      
     interface = args.ifc
     if interface is None:
-        print("Please supply wireless interface with --if flag")
+        print("Please supply wireless interface with --ifc flag")
         sys.exit()
         os.exit()
 

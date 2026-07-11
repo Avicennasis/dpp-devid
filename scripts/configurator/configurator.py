@@ -19,12 +19,12 @@ def run_cmd(cmd):
 def onboard(ssid_txt,passwd,cacertpath,bootstrapping_uri, mudserver_host):
     if bootstrapping_uri is None or ssid_txt is None or \
        cacertpath is None or passwd is None:
-       print("missing parameters -- can't run script exit.")
+       print("missing parameters -- can't run script.")
        sys.exit()
        os.exit()
 
 
-    # This should be obtained from wpa supplicant config file.
+    # This should be obtained from the wpa supplicant config file.
     cmd = ["wpa_passphrase", ssid_txt, passwd]
     ssid = ssid_txt.encode('hex')
     print("ssid " + ssid)
@@ -86,7 +86,7 @@ def onboard(ssid_txt,passwd,cacertpath,bootstrapping_uri, mudserver_host):
     # Send information out to the MUD server. This should be protected with
     # Two factor authentication from the MUD server.
     if mud_url is not None and idevid is not None and mudserver_host is not None:
-        # Note this should be a https connection but for test purposes we use http.
+        # Note this should be an https connection but for test purposes we use http.
         # This is test code -- works with NIST-MUD only.
         url = "http://" + mudserver_host + ":8181/restconf/config/nist-mud-device-association:mapping"
         pieces = bootstrapping_uri.split(";")
